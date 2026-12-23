@@ -1,0 +1,9 @@
+# Original full-size pictures (about 40 MB). The game uses the smaller copies
+# in art/, made by tools/prepare-art.ps1, so the originals stay on this computer.
+images/
+
+# The gift picture is just for printing; the game does not use it.
+gift/
+
+# Settings for Claude Code on this computer.
+.claude/

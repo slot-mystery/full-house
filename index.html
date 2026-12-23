@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Full House: A Little Wickham Mystery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Full House">
+<meta name="theme-color" content="#143327">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- ===== Title screen ===== -->
+  <section id="screen-title" class="screen active">
+    <div class="title-box">
+      <h1>Full House</h1>
+      <p class="subtitle">A Little Wickham Mystery</p>
+
+      <label class="name-label" for="name-input">What shall Constable Pike call you?</label>
+      <input id="name-input" type="text" maxlength="16" placeholder="Your first name"
+             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+
+      <button id="btn-play" class="btn btn-primary btn-big">Play</button>
+
+      <div class="title-settings">
+        <button id="btn-sound" class="btn">Sound: On</button>
+        <button id="btn-story" class="btn">The story so far</button>
+        <button id="btn-reset" class="btn">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Intro: story cards that set the scene ===== -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-card">
+      <img id="intro-art" class="intro-art" alt="">
+      <div class="intro-text">
+        <div id="intro-kicker" class="card-kicker"></div>
+        <h2 id="intro-title"></h2>
+        <div id="intro-body"></div>
+      </div>
+    </div>
+    <div class="intro-nav">
+      <button id="btn-intro-back" class="btn">&lsaquo; Back</button>
+      <div id="intro-dots" class="intro-dots"></div>
+      <button id="btn-intro-next" class="btn btn-primary">Next &rsaquo;</button>
+    </div>
+  </section>
+
+  <!-- ===== Bar along the top of every playing screen ===== -->
+  <header id="topbar" class="topbar hidden">
+    <button id="btn-back" class="btn"></button>
+    <div id="place" class="place"></div>
+    <div class="chips" aria-label="Chips">
+      <span class="chip-icon"></span><span id="chip-count">500</span>
+    </div>
+    <button id="btn-notebook" class="btn">Notebook</button>
+  </header>
+
+  <!-- ===== Village map, and the free play menu after the ending ===== -->
+  <section id="screen-map" class="screen with-bar">
+    <div id="map-places" class="map-places"></div>
+    <div class="map-bottom">
+      <img class="map-pike-art" src="art/pike.jpg" alt="Constable Pike">
+      <div class="map-talk">
+        <div id="map-pike" class="map-pike"></div>
+        <button id="btn-replay" class="btn">See the ending again</button>
+      </div>
+      <button id="btn-poster" class="poster">
+        <span class="poster-small">Village Hall</span>
+        <span class="poster-big">BINGO</span>
+        <span class="poster-big two">NIGHT</span>
+        <span id="poster-note" class="poster-note"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== A location: people to talk to, and its machine ===== -->
+  <section id="screen-location" class="screen with-bar">
+    <div id="location-row" class="location-row"></div>
+  </section>
+
+  <!-- ===== Slot machine ===== -->
+  <section id="screen-slot" class="screen with-bar">
+    <div class="slot-layout">
+
+      <aside class="side side-left">
+        <img class="portrait" src="art/pike.jpg" alt="Constable Pike">
+        <div id="pike-says" class="bubble"></div>
+        <button id="btn-lead" class="btn btn-primary btn-lead hidden"></button>
+      </aside>
+
+      <main id="cabinet" class="cabinet">
+        <div id="nameplate" class="nameplate"></div>
+
+        <div class="reel-window">
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <svg id="lines" class="win-lines" viewBox="0 0 300 280" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="140" x2="300" y2="140"/>
+            <line x1="0" y1="50" x2="300" y2="50"/>
+            <line x1="0" y1="230" x2="300" y2="230"/>
+            <line x1="0" y1="8" x2="300" y2="272"/>
+            <line x1="0" y1="272" x2="300" y2="8"/>
+          </svg>
+        </div>
+
+        <div id="win-text" class="win-text">Good luck!</div>
+
+        <div class="meter-row">
+          <div id="meter-label" class="meter-label">Prize meter</div>
+          <div id="meter" class="meter"><div id="meter-fill" class="meter-fill"></div></div>
+          <div id="meter-prize" class="meter-prize"></div>
+        </div>
+
+        <div class="controls">
+          <div class="choices">
+            <div class="bets">
+              <span class="bet-label">Lines</span>
+              <button class="btn lines" data-lines="1">1</button>
+              <button class="btn lines" data-lines="3">3</button>
+              <button class="btn lines" data-lines="5">5</button>
+            </div>
+            <div class="bets">
+              <span class="bet-label">Bet</span>
+              <button class="btn bet" data-bet="5">5</button>
+              <button class="btn bet" data-bet="10">10</button>
+              <button class="btn bet" data-bet="20">20</button>
+            </div>
+          </div>
+          <button id="btn-spin" class="btn btn-spin"><span id="spin-label">SPIN</span><span id="spin-cost" class="spin-cost"></span></button>
+        </div>
+      </main>
+
+      <aside class="side side-right">
+        <div id="paytable" class="paytable"></div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ===== Search round ===== -->
+  <section id="screen-search" class="screen">
+    <div id="scene" class="scene"></div>
+    <div id="search-text" class="search-text"></div>
+  </section>
+
+  <!-- ===== Bingo ===== -->
+  <section id="screen-bingo" class="screen with-bar">
+    <div class="bingo-top">
+      <div class="call-side">
+        <div class="call-row">
+          <div class="caller">
+            <img id="caller-art" alt="">
+            <div id="caller-name"></div>
+          </div>
+          <div id="call-ball" class="call-ball"></div>
+        </div>
+        <div id="call-words" class="call-words"></div>
+        <div id="call-count" class="call-count"></div>
+        <div id="bingo-goal" class="bingo-goal"></div>
+      </div>
+      <div id="cards" class="cards"></div>
+    </div>
+    <div id="board" class="board"></div>
+    <div class="bingo-bottom">
+      <div id="bingo-say" class="bingo-say"></div>
+      <button id="btn-hangon" class="btn btn-hangon hidden">Hang on a minute!</button>
+      <button id="btn-pause" class="btn">Pause</button>
+      <button id="btn-voice" class="btn">Voice: On</button>
+    </div>
+  </section>
+
+  <!-- ===== The accusation ===== -->
+  <section id="screen-accuse" class="screen with-bar">
+    <h2 class="accuse-title">Who pushed Maude Thistlewood?</h2>
+    <p class="accuse-sub">“It’s your case,” whispers Constable Pike. “Point them out.”</p>
+    <div id="accuse-row" class="location-row"></div>
+  </section>
+
+  <!-- ===== Merry Christmas ===== -->
+  <section id="screen-christmas" class="screen">
+    <div id="snow" class="snow"></div>
+    <div class="christmas-box">
+      <h1 id="christmas-name">Merry Christmas!</h1>
+      <p>The case is closed, the roof is paid for, and the kettle is on.</p>
+      <p>The machines and the bingo hall are open whenever you fancy a game.</p>
+      <button id="btn-freeplay" class="btn btn-primary btn-big">Keep playing</button>
+    </div>
+  </section>
+
+  <!-- ===== Notebook (opens on top of any screen) ===== -->
+  <div id="notebook" class="notebook hidden">
+    <div class="notebook-head">
+      <button id="tab-clues" class="btn tab">Clues</button>
+      <button id="tab-suspects" class="btn tab">Suspects</button>
+      <div id="notebook-count" class="notebook-count"></div>
+      <button id="btn-notebook-close" class="btn btn-primary">Close</button>
+    </div>
+    <div id="notebook-page" class="notebook-page"></div>
+  </div>
+
+  <!-- ===== Big win celebration ===== -->
+  <div id="bigwin" class="overlay hidden">
+    <div id="bigwin-chips"></div>
+    <div class="bigwin-banner">
+      <div class="bigwin-title">BIG WIN!</div>
+      <div id="bigwin-amount" class="bigwin-amount"></div>
+    </div>
+  </div>
+
+  <!-- ===== Card / dialog (clues, conversations, confirmations) ===== -->
+  <div id="modal" class="overlay hidden">
+    <div class="card">
+      <div id="modal-kicker" class="card-kicker"></div>
+      <h2 id="modal-title"></h2>
+      <div class="card-main">
+        <img id="modal-art" class="card-art hidden" alt="">
+        <div id="modal-body" class="card-body"></div>
+      </div>
+      <div id="modal-buttons" class="card-buttons"></div>
+    </div>
+  </div>
+
+  <!-- Mute button sits on every screen -->
+  <button id="btn-mute" class="mute-btn" aria-label="Sound on or off"></button>
+</div>
+
+<div id="rotate-card">
+  <div class="rotate-icon">&#8635;</div>
+  <p>Please turn your tablet sideways</p>
+</div>
+
+<script src="js/symbols.js"></script>
+<script src="js/story.js"></script>
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/slots.js"></script>
+<script src="js/world.js"></script>
+<script src="js/bingo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
